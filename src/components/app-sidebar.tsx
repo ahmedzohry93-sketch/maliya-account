@@ -5,6 +5,7 @@ import {
   Archive, LogOut, Wallet, TrendingUp, Landmark, Users, Truck, Droplets,
   ShoppingCart, Settings, Package, Building2, DatabaseBackup, Boxes, LifeBuoy,
   Calendar, X,
+  Sparkles,
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { useI18n } from "@/lib/i18n";
@@ -45,6 +46,8 @@ const GROUPS: Group[] = [
       { to: "/income-statement", labelKey: "nav.income_statement", icon: TrendingUp, perm: "trial_balance.view" },
       { to: "/balance-sheet", labelKey: "nav.balance_sheet", icon: Landmark, perm: "trial_balance.view" },
       { to: "/cash-flow", labelKey: "nav.cash_flow", icon: Droplets, perm: "trial_balance.view" },
+      { to: "/equity-changes", labelKey: "nav.equity_changes", icon: Landmark, perm: "trial_balance.view" },
+      { to: "/ai-assistant", labelKey: "nav.ai_assistant", icon: Sparkles },
       { to: "/customers-statement", labelKey: "nav.customers_statement", icon: Users, perm: "partners.view" },
       { to: "/suppliers-statement", labelKey: "nav.suppliers_statement", icon: Truck, perm: "partners.view" },
     ],

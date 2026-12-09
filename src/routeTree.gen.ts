@@ -14,6 +14,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppAccountSettingsRouteImport } from './routes/_app.account-settings'
 import { Route as AppAccountsRouteImport } from './routes/_app.accounts'
+import { Route as AppAiAssistantRouteImport } from './routes/_app.ai-assistant'
 import { Route as AppArchiveRouteImport } from './routes/_app.archive'
 import { Route as AppAssetsRouteImport } from './routes/_app.assets'
 import { Route as AppAuditLogRouteImport } from './routes/_app.audit-log'
@@ -27,6 +28,7 @@ import { Route as AppChecksRouteImport } from './routes/_app.checks'
 import { Route as AppCustomersRouteImport } from './routes/_app.customers'
 import { Route as AppCustomersStatementRouteImport } from './routes/_app.customers-statement'
 import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
+import { Route as AppEquityChangesRouteImport } from './routes/_app.equity-changes'
 import { Route as AppFinanceDashboardRouteImport } from './routes/_app.finance-dashboard'
 import { Route as AppIncomeStatementRouteImport } from './routes/_app.income-statement'
 import { Route as AppJournalRouteImport } from './routes/_app.journal'
@@ -73,6 +75,11 @@ const AppAccountSettingsRoute = AppAccountSettingsRouteImport.update({
 const AppAccountsRoute = AppAccountsRouteImport.update({
   id: '/accounts',
   path: '/accounts',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAiAssistantRoute = AppAiAssistantRouteImport.update({
+  id: '/ai-assistant',
+  path: '/ai-assistant',
   getParentRoute: () => AppRoute,
 } as any)
 const AppArchiveRoute = AppArchiveRouteImport.update({
@@ -138,6 +145,11 @@ const AppCustomersStatementRoute = AppCustomersStatementRouteImport.update({
 const AppDashboardRoute = AppDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEquityChangesRoute = AppEquityChangesRouteImport.update({
+  id: '/equity-changes',
+  path: '/equity-changes',
   getParentRoute: () => AppRoute,
 } as any)
 const AppFinanceDashboardRoute = AppFinanceDashboardRouteImport.update({
@@ -265,6 +277,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/account-settings': typeof AppAccountSettingsRoute
   '/accounts': typeof AppAccountsRoute
+  '/ai-assistant': typeof AppAiAssistantRoute
   '/archive': typeof AppArchiveRoute
   '/assets': typeof AppAssetsRoute
   '/audit-log': typeof AppAuditLogRoute
@@ -278,6 +291,7 @@ export interface FileRoutesByFullPath {
   '/customers': typeof AppCustomersRoute
   '/customers-statement': typeof AppCustomersStatementRoute
   '/dashboard': typeof AppDashboardRoute
+  '/equity-changes': typeof AppEquityChangesRoute
   '/finance-dashboard': typeof AppFinanceDashboardRoute
   '/income-statement': typeof AppIncomeStatementRoute
   '/journal': typeof AppJournalRoute
@@ -307,6 +321,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/account-settings': typeof AppAccountSettingsRoute
   '/accounts': typeof AppAccountsRoute
+  '/ai-assistant': typeof AppAiAssistantRoute
   '/archive': typeof AppArchiveRoute
   '/assets': typeof AppAssetsRoute
   '/audit-log': typeof AppAuditLogRoute
@@ -319,6 +334,7 @@ export interface FileRoutesByTo {
   '/customers': typeof AppCustomersRoute
   '/customers-statement': typeof AppCustomersStatementRoute
   '/dashboard': typeof AppDashboardRoute
+  '/equity-changes': typeof AppEquityChangesRoute
   '/finance-dashboard': typeof AppFinanceDashboardRoute
   '/income-statement': typeof AppIncomeStatementRoute
   '/journal': typeof AppJournalRoute
@@ -350,6 +366,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/_app/account-settings': typeof AppAccountSettingsRoute
   '/_app/accounts': typeof AppAccountsRoute
+  '/_app/ai-assistant': typeof AppAiAssistantRoute
   '/_app/archive': typeof AppArchiveRoute
   '/_app/assets': typeof AppAssetsRoute
   '/_app/audit-log': typeof AppAuditLogRoute
@@ -363,6 +380,7 @@ export interface FileRoutesById {
   '/_app/customers': typeof AppCustomersRoute
   '/_app/customers-statement': typeof AppCustomersStatementRoute
   '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/equity-changes': typeof AppEquityChangesRoute
   '/_app/finance-dashboard': typeof AppFinanceDashboardRoute
   '/_app/income-statement': typeof AppIncomeStatementRoute
   '/_app/journal': typeof AppJournalRoute
@@ -394,6 +412,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/account-settings'
     | '/accounts'
+    | '/ai-assistant'
     | '/archive'
     | '/assets'
     | '/audit-log'
@@ -407,6 +426,7 @@ export interface FileRouteTypes {
     | '/customers'
     | '/customers-statement'
     | '/dashboard'
+    | '/equity-changes'
     | '/finance-dashboard'
     | '/income-statement'
     | '/journal'
@@ -436,6 +456,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/account-settings'
     | '/accounts'
+    | '/ai-assistant'
     | '/archive'
     | '/assets'
     | '/audit-log'
@@ -448,6 +469,7 @@ export interface FileRouteTypes {
     | '/customers'
     | '/customers-statement'
     | '/dashboard'
+    | '/equity-changes'
     | '/finance-dashboard'
     | '/income-statement'
     | '/journal'
@@ -478,6 +500,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/_app/account-settings'
     | '/_app/accounts'
+    | '/_app/ai-assistant'
     | '/_app/archive'
     | '/_app/assets'
     | '/_app/audit-log'
@@ -491,6 +514,7 @@ export interface FileRouteTypes {
     | '/_app/customers'
     | '/_app/customers-statement'
     | '/_app/dashboard'
+    | '/_app/equity-changes'
     | '/_app/finance-dashboard'
     | '/_app/income-statement'
     | '/_app/journal'
@@ -558,6 +582,13 @@ declare module '@tanstack/react-router' {
       path: '/accounts'
       fullPath: '/accounts'
       preLoaderRoute: typeof AppAccountsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/ai-assistant': {
+      id: '/_app/ai-assistant'
+      path: '/ai-assistant'
+      fullPath: '/ai-assistant'
+      preLoaderRoute: typeof AppAiAssistantRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/archive': {
@@ -649,6 +680,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/equity-changes': {
+      id: '/_app/equity-changes'
+      path: '/equity-changes'
+      fullPath: '/equity-changes'
+      preLoaderRoute: typeof AppEquityChangesRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/finance-dashboard': {
@@ -837,6 +875,7 @@ const AppBankReconciliationRouteWithChildren =
 interface AppRouteChildren {
   AppAccountSettingsRoute: typeof AppAccountSettingsRoute
   AppAccountsRoute: typeof AppAccountsRoute
+  AppAiAssistantRoute: typeof AppAiAssistantRoute
   AppArchiveRoute: typeof AppArchiveRoute
   AppAssetsRoute: typeof AppAssetsRoute
   AppAuditLogRoute: typeof AppAuditLogRoute
@@ -850,6 +889,7 @@ interface AppRouteChildren {
   AppCustomersRoute: typeof AppCustomersRoute
   AppCustomersStatementRoute: typeof AppCustomersStatementRoute
   AppDashboardRoute: typeof AppDashboardRoute
+  AppEquityChangesRoute: typeof AppEquityChangesRoute
   AppFinanceDashboardRoute: typeof AppFinanceDashboardRoute
   AppIncomeStatementRoute: typeof AppIncomeStatementRoute
   AppJournalRoute: typeof AppJournalRoute
@@ -873,6 +913,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppAccountSettingsRoute: AppAccountSettingsRoute,
   AppAccountsRoute: AppAccountsRoute,
+  AppAiAssistantRoute: AppAiAssistantRoute,
   AppArchiveRoute: AppArchiveRoute,
   AppAssetsRoute: AppAssetsRoute,
   AppAuditLogRoute: AppAuditLogRoute,
@@ -886,6 +927,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCustomersRoute: AppCustomersRoute,
   AppCustomersStatementRoute: AppCustomersStatementRoute,
   AppDashboardRoute: AppDashboardRoute,
+  AppEquityChangesRoute: AppEquityChangesRoute,
   AppFinanceDashboardRoute: AppFinanceDashboardRoute,
   AppIncomeStatementRoute: AppIncomeStatementRoute,
   AppJournalRoute: AppJournalRoute,
