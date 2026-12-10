@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { pageMeta } from "@/lib/route-meta";
 import { askAssistant } from "@/lib/ai-assistant.functions";
 import { DocToolbar } from "@/components/document-sheet";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_app/ai-assistant")({
   head: () => pageMeta("المساعد الذكي", "مساعد محاسبي ذكي يجيب عن أسئلتك حول القيود والتقارير وأرصدة الحسابات."),
@@ -46,7 +47,7 @@ function AssistantPage() {
   return (
     <div className="space-y-3">
       <DocToolbar title="المساعد الذكي" />
-      <div className="rpt-sheet mx-auto max-w-[1000px] bg-card border border-border flex flex-col" style={{ minHeight: "60vh" }}>
+      <div className="rpt-sheet mx-auto max-w-[1000px] min-h-[60vh] bg-card border border-border flex flex-col">
         <div className="flex-1 p-4 space-y-3 overflow-y-auto">
           {messages.length === 0 && (
             <div className="text-center text-muted-foreground py-10 space-y-3">
@@ -54,14 +55,14 @@ function AssistantPage() {
               <p className="text-sm">اسألني عن القيود، التقارير، أو أرصدة حساباتك.</p>
               <div className="flex flex-wrap justify-center gap-2">
                 {samples.map((s) => (
-                  <button key={s} className="btn-secondary text-xs px-3 py-1.5 border border-border" onClick={() => setInput(s)}>{s}</button>
+                  <Button key={s} variant="outline" className="h-auto whitespace-normal text-xs" onClick={() => setInput(s)}>{s}</Button>
                 ))}
               </div>
             </div>
           )}
           {messages.map((m, i) => (
             <div key={i} className={`flex ${m.role === "user" ? "justify-start" : "justify-end"}`}>
-              <div className={`max-w-[85%] whitespace-pre-wrap text-sm px-3 py-2 border ${m.role === "user" ? "bg-primary text-primary-foreground border-primary" : "bg-muted border-border"}`}>
+              <div className={`max-w-[85%] break-words whitespace-pre-wrap text-sm px-3 py-2 border ${m.role === "user" ? "bg-primary text-primary-foreground border-primary" : "bg-muted border-border"}`}>
                 {m.content}
               </div>
             </div>
@@ -70,10 +71,10 @@ function AssistantPage() {
           <div ref={end} />
         </div>
         <form className="border-t border-border p-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); void send(); }}>
-          <input className="flex-1 border border-input bg-background px-3 py-2 text-sm" placeholder="اكتب سؤالك…" value={input} onChange={(e) => setInput(e.target.value)} />
-          <button type="submit" disabled={busy || !input.trim()} className="btn-primary px-4 py-2 bg-primary text-primary-foreground disabled:opacity-50 flex items-center gap-1 text-sm">
+          <input aria-label="سؤالك للمساعد" className="min-w-0 flex-1 border border-input bg-background px-3 py-2 text-sm" placeholder="اكتب سؤالك…" value={input} onChange={(e) => setInput(e.target.value)} />
+          <Button type="submit" disabled={busy || !input.trim()}>
             <Send className="h-4 w-4" /> إرسال
-          </button>
+          </Button>
         </form>
       </div>
     </div>

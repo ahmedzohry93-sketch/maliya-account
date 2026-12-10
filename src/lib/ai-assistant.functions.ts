@@ -13,17 +13,19 @@ export const askAssistant = createServerFn({ method: "POST" })
   }))
   .handler(async ({ data, context }) => {
     const { supabase } = context;
-    const [{ data: accounts }, { data: lines }] = await Promise.all([
+    const [accountsResult, linesResult] = await Promise.all([
       supabase.from("accounts").select("id, code, name, type"),
       supabase
         .from("journal_lines")
         .select("account_id, debit, credit, journal_entries!inner(status)")
         .eq("journal_entries.status", "posted"),
     ]);
+    if (accountsResult.error || linesResult.error) throw new Error("تعذر قراءة أرصدة الحسابات");
+    const accounts = accountsResult.data;
+    const lines = linesResult.data;
     const bal = new Map<string, number>();
     (lines ?? []).forEach((l: any) => bal.set(l.account_id, (bal.get(l.account_id) ?? 0) + Number(l.debit) - Number(l.credit)));
     const summary = (accounts ?? [])
-      .filter((a) => Math.abs(bal.get(a.id) ?? 0) > 0.004)
       .map((a) => `${a.code} ${a.name} (${a.type}): ${(bal.get(a.id) ?? 0).toFixed(2)}`)
       .join("\n");
 

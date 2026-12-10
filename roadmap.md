@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add authenticated accounting AI assistant, equity changes report, and temporary/permanent custody accounts without changing existing entries.
 - [x] Return invoices (sales/purchase) linked to original, auto journal + stock
 - [x] Warehouses & branches with per-warehouse stock
 - [x] Stock-in / stock-out / transfer vouchers (draft → sent → received)
