@@ -94,39 +94,41 @@
 }
 
 .dark {
-  --toolbar: var(--secondary);
-  --toolbar-border: var(--border);
-  --background: oklch(0.16 0.03 250);
-  --foreground: oklch(0.96 0.005 240);
-  --card: oklch(0.22 0.04 255);
-  --card-foreground: oklch(0.96 0.005 240);
-  --popover: oklch(0.22 0.04 255);
-  --popover-foreground: oklch(0.96 0.005 240);
-  --primary: oklch(0.78 0.13 80);
-  --primary-foreground: oklch(0.2 0.04 60);
-  --secondary: oklch(0.28 0.04 255);
-  --secondary-foreground: oklch(0.96 0.005 240);
-  --muted: oklch(0.26 0.04 255);
-  --muted-foreground: oklch(0.7 0.02 240);
-  --accent: oklch(0.78 0.13 80);
-  --accent-foreground: oklch(0.2 0.04 60);
-  --destructive: oklch(0.65 0.22 25);
-  --destructive-foreground: oklch(0.98 0.005 240);
-  --success: oklch(0.7 0.15 150);
-  --success-foreground: oklch(0.15 0.03 240);
-  --warning: oklch(0.8 0.15 70);
-  --warning-foreground: oklch(0.2 0.05 60);
-  --border: oklch(0.3 0.04 255);
-  --input: oklch(0.3 0.04 255);
-  --ring: oklch(0.65 0.07 70);
-  --sidebar: oklch(0.18 0.03 255);
-  --sidebar-foreground: oklch(0.92 0.01 240);
-  --sidebar-primary: oklch(0.78 0.13 80);
-  --sidebar-primary-foreground: oklch(0.18 0.04 60);
-  --sidebar-accent: oklch(0.24 0.04 255);
-  --sidebar-accent-foreground: oklch(0.96 0.005 240);
-  --sidebar-border: oklch(0.26 0.04 255);
-  --sidebar-ring: oklch(0.6 0.08 255);
+  /* Night mode: navy (كحلي) surfaces with beige (بيج) accents — same identity as day mode */
+  --toolbar: oklch(0.25 0.05 255);
+  --toolbar-foreground: oklch(0.94 0.02 80);
+  --toolbar-border: oklch(0.45 0.06 75);
+  --background: oklch(0.185 0.045 255);
+  --foreground: oklch(0.94 0.02 80);
+  --card: oklch(0.24 0.05 255);
+  --card-foreground: oklch(0.94 0.02 80);
+  --popover: oklch(0.24 0.05 255);
+  --popover-foreground: oklch(0.94 0.02 80);
+  --primary: oklch(0.78 0.075 75);
+  --primary-foreground: oklch(0.21 0.04 255);
+  --secondary: oklch(0.29 0.045 255);
+  --secondary-foreground: oklch(0.94 0.02 80);
+  --muted: oklch(0.275 0.04 255);
+  --muted-foreground: oklch(0.74 0.03 80);
+  --accent: oklch(0.78 0.09 78);
+  --accent-foreground: oklch(0.21 0.04 255);
+  --destructive: oklch(0.63 0.2 25);
+  --destructive-foreground: oklch(0.97 0.01 80);
+  --success: oklch(0.72 0.14 150);
+  --success-foreground: oklch(0.18 0.04 255);
+  --warning: oklch(0.8 0.11 75);
+  --warning-foreground: oklch(0.21 0.04 255);
+  --border: oklch(0.34 0.045 255);
+  --input: oklch(0.31 0.045 255);
+  --ring: oklch(0.75 0.08 75);
+  --sidebar: oklch(0.16 0.04 255);
+  --sidebar-foreground: oklch(0.92 0.015 80);
+  --sidebar-primary: oklch(0.78 0.075 75);
+  --sidebar-primary-foreground: oklch(0.18 0.04 255);
+  --sidebar-accent: oklch(0.24 0.05 255);
+  --sidebar-accent-foreground: oklch(0.94 0.02 80);
+  --sidebar-border: oklch(0.28 0.045 255);
+  --sidebar-ring: oklch(0.75 0.08 75);
 }
 
 @layer base {
@@ -198,6 +200,31 @@
   font-family: Tahoma, Arial, "Segoe UI", sans-serif;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
+  /* Documents keep the classic white-paper identity in night mode too:
+     nested controls resolve against the light palette, so print == screen. */
+  --background: oklch(0.985 0.003 240);
+  --foreground: oklch(0.18 0.03 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.03 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.03 250);
+  --primary: oklch(0.5 0.07 65);
+  --primary-foreground: oklch(0.98 0.005 240);
+  --secondary: oklch(0.95 0.01 240);
+  --secondary-foreground: oklch(0.22 0.04 250);
+  --muted: oklch(0.955 0.008 240);
+  --muted-foreground: oklch(0.5 0.02 250);
+  --accent: oklch(0.78 0.13 80);
+  --accent-foreground: oklch(0.2 0.04 60);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.98 0.005 240);
+  --success: oklch(0.62 0.15 150);
+  --success-foreground: oklch(0.98 0.005 240);
+  --warning: oklch(0.78 0.15 70);
+  --warning-foreground: oklch(0.2 0.05 60);
+  --border: oklch(0.9 0.01 240);
+  --input: oklch(0.92 0.01 240);
+  --ring: oklch(0.65 0.07 70);
 }
 @media (min-width: 768px) {
   .rpt-sheet { padding: 22px 20px 14px; }

@@ -267,7 +267,7 @@ function ObligPage() {
           </div>
         </div>
       )}
-      <style>{`.input { width: 100%; border: 1px solid hsl(var(--border)); background: hsl(var(--background)); border-radius: 6px; padding: 6px 10px; font-size: 13px; }`}</style>
+      <style>{`.input { width: 100%; border: 1px solid var(--border); background: var(--background); border-radius: 6px; padding: 6px 10px; font-size: 13px; }`}</style>
     </div>
   );
 }

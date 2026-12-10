@@ -209,20 +209,20 @@ function Dashboard() {
         <div className="h-[300px] w-full" dir="ltr">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={series} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
-              <XAxis dataKey="label" tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" />
-              <YAxis tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" width={60} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+              <XAxis dataKey="label" tick={{ fontSize: 11 }} stroke="var(--muted-foreground)" />
+              <YAxis tick={{ fontSize: 11 }} stroke="var(--muted-foreground)" width={60} />
               <Tooltip
                 contentStyle={{
-                  background: "hsl(var(--card))",
-                  border: "1px solid hsl(var(--border))",
+                  background: "var(--card)",
+                  border: "1px solid var(--border)",
                   borderRadius: 8,
                   fontSize: 12,
                 }}
                 formatter={(v: number) => fmt(v)}
               />
-              <Bar dataKey="sales" name={t("dashboard.sales")} fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} maxBarSize={34} />
-              <Bar dataKey="expenses" name={t("dashboard.expenses")} fill="hsl(var(--destructive))" radius={[4, 4, 0, 0]} maxBarSize={34} />
+              <Bar dataKey="sales" name={t("dashboard.sales")} fill="var(--primary)" radius={[4, 4, 0, 0]} maxBarSize={34} />
+              <Bar dataKey="expenses" name={t("dashboard.expenses")} fill="var(--destructive)" radius={[4, 4, 0, 0]} maxBarSize={34} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -238,19 +238,19 @@ function Dashboard() {
           <div className="h-[280px] w-full" dir="ltr">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={activity ?? []} layout="vertical" margin={{ top: 5, right: 20, left: 8, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" horizontal={false} />
-                <XAxis type="number" tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" horizontal={false} />
+                <XAxis type="number" tick={{ fontSize: 11 }} stroke="var(--muted-foreground)" />
                 <YAxis
                   type="category"
                   dataKey="label"
                   tick={{ fontSize: 11 }}
-                  stroke="hsl(var(--muted-foreground))"
+                  stroke="var(--muted-foreground)"
                   width={95}
                 />
                 <Tooltip
                   contentStyle={{
-                    background: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
+                    background: "var(--card)",
+                    border: "1px solid var(--border)",
                     borderRadius: 8,
                     fontSize: 12,
                   }}
@@ -261,12 +261,12 @@ function Dashboard() {
                       key={i}
                       fill={
                         [
-                          "hsl(var(--primary))",
-                          "hsl(var(--accent))",
-                          "hsl(var(--success, 142 71% 45%))",
-                          "hsl(var(--destructive))",
-                          "hsl(var(--warning, 38 92% 50%))",
-                          "hsl(var(--muted-foreground))",
+                          "var(--primary)",
+                          "var(--accent)",
+                          "var(--success)",
+                          "var(--destructive)",
+                          "var(--warning)",
+                          "var(--muted-foreground)",
                         ][i % 6]
                       }
                     />
@@ -290,18 +290,18 @@ function Dashboard() {
           <div className="h-[280px] w-full" dir="ltr">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={series} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
-                <XAxis dataKey="label" tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" />
-                <YAxis tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" width={40} allowDecimals={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 11 }} stroke="var(--muted-foreground)" />
+                <YAxis tick={{ fontSize: 11 }} stroke="var(--muted-foreground)" width={40} allowDecimals={false} />
                 <Tooltip
                   contentStyle={{
-                    background: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
+                    background: "var(--card)",
+                    border: "1px solid var(--border)",
                     borderRadius: 8,
                     fontSize: 12,
                   }}
                 />
-                <Bar dataKey="invoices" name={t("dashboard.invoices_count")} fill="hsl(var(--accent))" radius={[4, 4, 0, 0]} maxBarSize={34} />
+                <Bar dataKey="invoices" name={t("dashboard.invoices_count")} fill="var(--accent)" radius={[4, 4, 0, 0]} maxBarSize={34} />
               </BarChart>
             </ResponsiveContainer>
           </div>
