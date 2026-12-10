@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, Printer } from "lucide-react";
 import { useCompanySettings } from "@/lib/company";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/use-auth";
 
 export function DocumentHeader({ title, number }: { title: string; number?: string | number }) {
   const { data: c } = useCompanySettings();
@@ -79,11 +80,7 @@ export function DocSheet({
             </tbody>
           </table>
         )}
-        {signatures.length > 0 && <div className="document-signatures">
-          {signatures.map((s) => (
-            <div key={s}>{s}</div>
-          ))}
-        </div>}
+        {signatures.length > 0 && <DocumentAuthor />}
         <DocumentFooter />
       </div>
     </div>
@@ -100,4 +97,13 @@ export function StatusChip({ status }: { status: string }) {
   };
   const [label, cls] = map[status] ?? [status, "bg-muted"];
   return <span className={`inline-block px-2 py-0.5 text-xs font-medium ${cls}`}>{label}</span>;
+}
+
+/** Shows who created or last edited the document instead of signature boxes. */
+function DocumentAuthor() {
+  const { user: u } = useAuth();
+  const name = u?.user_metadata?.full_name || u?.email || "—";
+  return <div className="mt-4 border-t pt-2 text-xs">
+    أنشئ / عُدّل بواسطة: <strong>{name}</strong>
+  </div>;
 }

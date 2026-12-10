@@ -54,9 +54,9 @@
   --paper-total: oklch(0.95 0 0);
   --paper-band: oklch(0.91 0 0);
   --paper-negative: oklch(0.5 0.16 25);
-  --toolbar: oklch(0.95 0.014 240);
+  --toolbar: oklch(0.9 0.035 75);
   --toolbar-foreground: var(--foreground);
-  --toolbar-border: oklch(0.84 0.025 240);
+  --toolbar-border: oklch(0.8 0.045 70);
   --paper-shadow: 0 0 6px color-mix(in oklab, var(--paper-ink) 12%, transparent);
   --radius: 0.5rem;
   /* Slate / navy professional with gold accents */
@@ -66,7 +66,7 @@
   --card-foreground: oklch(0.18 0.03 250);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.18 0.03 250);
-  --primary: oklch(0.32 0.07 255);
+  --primary: oklch(0.5 0.07 65);
   --primary-foreground: oklch(0.98 0.005 240);
   --secondary: oklch(0.95 0.01 240);
   --secondary-foreground: oklch(0.22 0.04 250);
@@ -82,7 +82,7 @@
   --warning-foreground: oklch(0.2 0.05 60);
   --border: oklch(0.9 0.01 240);
   --input: oklch(0.92 0.01 240);
-  --ring: oklch(0.6 0.08 255);
+  --ring: oklch(0.65 0.07 70);
   --sidebar: oklch(0.22 0.04 255);
   --sidebar-foreground: oklch(0.92 0.01 240);
   --sidebar-primary: oklch(0.78 0.13 80);
@@ -118,7 +118,7 @@
   --warning-foreground: oklch(0.2 0.05 60);
   --border: oklch(0.3 0.04 255);
   --input: oklch(0.3 0.04 255);
-  --ring: oklch(0.6 0.08 255);
+  --ring: oklch(0.65 0.07 70);
   --sidebar: oklch(0.18 0.03 255);
   --sidebar-foreground: oklch(0.92 0.01 240);
   --sidebar-primary: oklch(0.78 0.13 80);

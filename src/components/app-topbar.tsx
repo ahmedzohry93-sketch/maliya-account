@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Languages, Moon, Settings, Sun } from "lucide-react";
+import { Sparkles, Languages, Moon, Settings, Sun } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
@@ -72,6 +72,9 @@ export function AppTopbar() {
           <button onClick={toggle} className="grid h-9 w-9 place-items-center rounded-full border transition-colors hover:bg-muted" title="Theme">
             {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
+          <Link to="/ai-assistant" className={cn("grid h-9 w-9 place-items-center rounded-full border transition-colors hover:bg-muted", pathname === "/ai-assistant" && "border-primary/40 bg-primary/10 text-primary")} title={t("nav.ai_assistant")}>
+            <Sparkles className="w-4 h-4" />
+          </Link>
           <button
             onClick={() => setLang(lang === "ar" ? "en" : "ar")}
             className="grid h-9 w-9 place-items-center rounded-full border transition-colors hover:bg-muted"
