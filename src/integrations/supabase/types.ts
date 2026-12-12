@@ -1175,6 +1175,7 @@ export type Database = {
           approved_by: string | null
           archived_at: string | null
           archived_by: string | null
+          closing_year: number | null
           created_at: string
           created_by: string | null
           deleted_at: string | null
@@ -1186,6 +1187,7 @@ export type Database = {
           id: string
           is_archived: boolean
           is_deleted: boolean
+          operation_key: string | null
           reference: string | null
           status: Database["public"]["Enums"]["journal_status"]
           updated_at: string
@@ -1196,6 +1198,7 @@ export type Database = {
           approved_by?: string | null
           archived_at?: string | null
           archived_by?: string | null
+          closing_year?: number | null
           created_at?: string
           created_by?: string | null
           deleted_at?: string | null
@@ -1207,6 +1210,7 @@ export type Database = {
           id?: string
           is_archived?: boolean
           is_deleted?: boolean
+          operation_key?: string | null
           reference?: string | null
           status?: Database["public"]["Enums"]["journal_status"]
           updated_at?: string
@@ -1216,6 +1220,7 @@ export type Database = {
           approved_by?: string | null
           archived_at?: string | null
           archived_by?: string | null
+          closing_year?: number | null
           created_at?: string
           created_by?: string | null
           deleted_at?: string | null
@@ -1227,6 +1232,7 @@ export type Database = {
           id?: string
           is_archived?: boolean
           is_deleted?: boolean
+          operation_key?: string | null
           reference?: string | null
           status?: Database["public"]["Enums"]["journal_status"]
           updated_at?: string
@@ -1961,6 +1967,15 @@ export type Database = {
     }
     Functions: {
       advance_recurring_due: { Args: { _id: string }; Returns: string }
+      approve_annual_closing: {
+        Args: {
+          _account: string
+          _preview: Json
+          _request: string
+          _year: number
+        }
+        Returns: string
+      }
       get_book_balance: {
         Args: { _from: string; _gl_account_id: string; _to: string }
         Returns: number
@@ -1988,6 +2003,14 @@ export type Database = {
           _old_value?: Json
         }
         Returns: undefined
+      }
+      preview_annual_closing: {
+        Args: { _account: string; _year: number }
+        Returns: Json
+      }
+      save_accounting_drafts: {
+        Args: { _entries: Json; _request: string }
+        Returns: Json
       }
     }
     Enums: {
