@@ -32,6 +32,7 @@ import { Route as AppEquityChangesRouteImport } from './routes/_app.equity-chang
 import { Route as AppFinanceDashboardRouteImport } from './routes/_app.finance-dashboard'
 import { Route as AppIncomeStatementRouteImport } from './routes/_app.income-statement'
 import { Route as AppJournalRouteImport } from './routes/_app.journal'
+import { Route as AppJournalToolsRouteImport } from './routes/_app.journal-tools'
 import { Route as AppLedgerRouteImport } from './routes/_app.ledger'
 import { Route as AppPartnersRouteImport } from './routes/_app.partners'
 import { Route as AppProductsRouteImport } from './routes/_app.products'
@@ -167,6 +168,11 @@ const AppJournalRoute = AppJournalRouteImport.update({
   path: '/journal',
   getParentRoute: () => AppRoute,
 } as any)
+const AppJournalToolsRoute = AppJournalToolsRouteImport.update({
+  id: '/journal-tools',
+  path: '/journal-tools',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppLedgerRoute = AppLedgerRouteImport.update({
   id: '/ledger',
   path: '/ledger',
@@ -295,6 +301,7 @@ export interface FileRoutesByFullPath {
   '/finance-dashboard': typeof AppFinanceDashboardRoute
   '/income-statement': typeof AppIncomeStatementRoute
   '/journal': typeof AppJournalRoute
+  '/journal-tools': typeof AppJournalToolsRoute
   '/ledger': typeof AppLedgerRoute
   '/partners': typeof AppPartnersRoute
   '/products': typeof AppProductsRoute
@@ -338,6 +345,7 @@ export interface FileRoutesByTo {
   '/finance-dashboard': typeof AppFinanceDashboardRoute
   '/income-statement': typeof AppIncomeStatementRoute
   '/journal': typeof AppJournalRoute
+  '/journal-tools': typeof AppJournalToolsRoute
   '/ledger': typeof AppLedgerRoute
   '/partners': typeof AppPartnersRoute
   '/products': typeof AppProductsRoute
@@ -384,6 +392,7 @@ export interface FileRoutesById {
   '/_app/finance-dashboard': typeof AppFinanceDashboardRoute
   '/_app/income-statement': typeof AppIncomeStatementRoute
   '/_app/journal': typeof AppJournalRoute
+  '/_app/journal-tools': typeof AppJournalToolsRoute
   '/_app/ledger': typeof AppLedgerRoute
   '/_app/partners': typeof AppPartnersRoute
   '/_app/products': typeof AppProductsRoute
@@ -430,6 +439,7 @@ export interface FileRouteTypes {
     | '/finance-dashboard'
     | '/income-statement'
     | '/journal'
+    | '/journal-tools'
     | '/ledger'
     | '/partners'
     | '/products'
@@ -473,6 +483,7 @@ export interface FileRouteTypes {
     | '/finance-dashboard'
     | '/income-statement'
     | '/journal'
+    | '/journal-tools'
     | '/ledger'
     | '/partners'
     | '/products'
@@ -518,6 +529,7 @@ export interface FileRouteTypes {
     | '/_app/finance-dashboard'
     | '/_app/income-statement'
     | '/_app/journal'
+    | '/_app/journal-tools'
     | '/_app/ledger'
     | '/_app/partners'
     | '/_app/products'
@@ -710,6 +722,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppJournalRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/journal-tools': {
+      id: '/_app/journal-tools'
+      path: '/journal-tools'
+      fullPath: '/journal-tools'
+      preLoaderRoute: typeof AppJournalToolsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/ledger': {
       id: '/_app/ledger'
       path: '/ledger'
@@ -893,6 +912,7 @@ interface AppRouteChildren {
   AppFinanceDashboardRoute: typeof AppFinanceDashboardRoute
   AppIncomeStatementRoute: typeof AppIncomeStatementRoute
   AppJournalRoute: typeof AppJournalRoute
+  AppJournalToolsRoute: typeof AppJournalToolsRoute
   AppLedgerRoute: typeof AppLedgerRoute
   AppPartnersRoute: typeof AppPartnersRoute
   AppProductsRoute: typeof AppProductsRoute
@@ -931,6 +951,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppFinanceDashboardRoute: AppFinanceDashboardRoute,
   AppIncomeStatementRoute: AppIncomeStatementRoute,
   AppJournalRoute: AppJournalRoute,
+  AppJournalToolsRoute: AppJournalToolsRoute,
   AppLedgerRoute: AppLedgerRoute,
   AppPartnersRoute: AppPartnersRoute,
   AppProductsRoute: AppProductsRoute,

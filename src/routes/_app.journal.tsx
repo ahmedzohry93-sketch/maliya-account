@@ -1,5 +1,5 @@
 import { pageMeta } from "@/lib/route-meta";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useMemo } from "react";
 import { Plus, Eye, Printer } from "lucide-react";
@@ -8,7 +8,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_app/journal")({
-  head: () => pageMeta("قيود اليومية", "استعراض قيود اليومية والحسابات وحالة الترحيل."),
+  head: () => pageMeta("قيود اليومية", "استعراض قيود اليومية والحسابات وحالة الترحيل، واستيراد القيود والإقفال السنوي."),
   component: JournalPage,
   validateSearch: (s: Record<string, unknown>): { account?: string; from?: string; to?: string } => ({
     account: typeof s.account === "string" ? s.account : undefined,
@@ -142,7 +142,8 @@ function JournalPage() {
             {entries.length} {t("journal.count")}
           </p>
         </div>
-        <div className="flex items-center gap-2 print:hidden">
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
+          {permissions.has("journal.create") && <Link to="/journal-tools" className="border px-3 py-2 text-sm">الاستيراد والإقفال السنوي</Link>}
           <button onClick={() => window.print()} className="h-9 w-9 grid place-items-center border rounded-none hover:bg-muted" title="طباعة">
             <Printer className="w-4 h-4" />
           </button>

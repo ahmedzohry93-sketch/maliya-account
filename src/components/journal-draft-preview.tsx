@@ -1,0 +1,4 @@
+import type { JournalDraft } from '@/lib/journal-operations';
+export function JournalDraftPreview({entry}:{entry:JournalDraft}) {
+ return <div className="border border-border p-3 space-y-2 text-sm"><p className="font-semibold">{entry.description}</p><p>{entry.date} · {entry.reference || 'بدون مرجع'}</p><div className="overflow-x-auto"><table className="w-full"><thead><tr><th className="text-start">رمز الحساب</th><th>مدين</th><th>دائن</th></tr></thead><tbody>{entry.lines.map((l,i)=><tr key={i}><td>{l.code}</td><td className="num text-center">{l.debit.toFixed(2)}</td><td className="num text-center">{l.credit.toFixed(2)}</td></tr>)}</tbody><tfoot><tr><td>الإجمالي</td><td className="num text-center">{entry.lines.reduce((s,l)=>s+l.debit,0).toFixed(2)}</td><td className="num text-center">{entry.lines.reduce((s,l)=>s+l.credit,0).toFixed(2)}</td></tr></tfoot></table></div></div>;
+}

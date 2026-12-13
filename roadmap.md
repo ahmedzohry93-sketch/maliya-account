@@ -8,6 +8,6 @@
 - [x] Unified classic journal-entry editor, customer/supplier lists, invoices and payments
 - [x] Shared system-wide visual identity and document/report print header/footer
 - [x] Verify authenticated branch creation/readback, stock filters, document screens and isolated invoice printing (no accounting documents posted during verification)
-- [ ] Enable AI journal creation and image attachments — waiting on draft versus confirmed posting choice.
-- [ ] Add journal import with validation and preview — waiting on supported file formats.
-- [ ] Add automatic annual closing — waiting on on-demand versus scheduled execution choice; preserve existing entries.
+- [ ] Enable AI journal creation and image attachments — approved as drafts only; verification pending.
+- [ ] Add journal import with validation and preview — Excel and CSV approved; verification pending.
+- [ ] Add automatic annual closing — on-demand preview and explicit approval approved; verification pending.
